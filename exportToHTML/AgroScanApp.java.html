@@ -1,0 +1,289 @@
+<html>
+<head>
+<title>AgroScanApp.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+AgroScanApp.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">javax</span><span class="s2">.</span><span class="s1">swing</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">awt</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">awt</span><span class="s2">.</span><span class="s1">event</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Stack</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">AgroScanApp </span><span class="s0">extends </span><span class="s1">JFrame </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">CardLayout cardLayout</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">JPanel mainPanel</span><span class="s2">;</span>
+
+    <span class="s0">private </span><span class="s1">TanamanData tanamanData</span><span class="s2">;</span>
+
+    <span class="s3">// Area input dan info</span>
+    <span class="s0">private </span><span class="s1">JTextField inputNama</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">JComboBox</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">comboTanaman</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">JLabel lblUcapan</span><span class="s2">, </span><span class="s1">lblSoilHealth</span><span class="s2">, </span><span class="s1">lblRekomendasi</span><span class="s2">, </span><span class="s1">lblSaran</span><span class="s2">, </span><span class="s1">lblNamaPengguna</span><span class="s2">; </span><span class="s3">// Tambah label nama pengguna</span>
+
+    <span class="s3">// Undo/Redo stacks untuk menyimpan history Tanaman yang terakhir ditampilkan</span>
+    <span class="s0">private </span><span class="s1">Stack</span><span class="s2">&lt;</span><span class="s1">Tanaman</span><span class="s2">&gt; </span><span class="s1">undoStack </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Stack</span><span class="s2">&lt;&gt;();</span>
+    <span class="s0">private </span><span class="s1">Stack</span><span class="s2">&lt;</span><span class="s1">Tanaman</span><span class="s2">&gt; </span><span class="s1">redoStack </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Stack</span><span class="s2">&lt;&gt;();</span>
+
+    <span class="s3">// Tombol Undo dan Redo</span>
+    <span class="s0">private </span><span class="s1">JButton btnUndo</span><span class="s2">, </span><span class="s1">btnRedo</span><span class="s2">;</span>
+
+    <span class="s3">// Nama pengguna yang diinput di login</span>
+    <span class="s0">private </span><span class="s1">String userName </span><span class="s2">= </span><span class="s4">&quot;Farmer&quot;</span><span class="s2">; </span><span class="s3">// Default jika tidak diinput</span>
+
+    <span class="s0">public </span><span class="s1">AgroScanApp</span><span class="s2">() {</span>
+        <span class="s1">setTitle</span><span class="s2">(</span><span class="s4">&quot;AgroScan - Tracker Pertumbuhan Tanaman&quot;</span><span class="s2">);</span>
+        <span class="s1">setSize</span><span class="s2">(</span><span class="s5">900</span><span class="s2">, </span><span class="s5">700</span><span class="s2">);</span>
+        <span class="s1">setDefaultCloseOperation</span><span class="s2">(</span><span class="s1">EXIT_ON_CLOSE</span><span class="s2">);</span>
+        <span class="s1">setLocationRelativeTo</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+        <span class="s1">setResizable</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">tanamanData </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TanamanData</span><span class="s2">();</span>
+
+        <span class="s1">cardLayout </span><span class="s2">= </span><span class="s0">new </span><span class="s1">CardLayout</span><span class="s2">();</span>
+        <span class="s1">mainPanel </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JPanel</span><span class="s2">(</span><span class="s1">cardLayout</span><span class="s2">);</span>
+        <span class="s1">getContentPane</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mainPanel</span><span class="s2">);</span>
+
+        <span class="s1">JPanel loginPanel </span><span class="s2">= </span><span class="s1">createLoginPanel</span><span class="s2">();</span>
+        <span class="s1">JPanel homePanel </span><span class="s2">= </span><span class="s1">createHomePanel</span><span class="s2">();</span>
+
+        <span class="s1">mainPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">loginPanel</span><span class="s2">, </span><span class="s4">&quot;LOGIN&quot;</span><span class="s2">);</span>
+        <span class="s1">mainPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">homePanel</span><span class="s2">, </span><span class="s4">&quot;HOME&quot;</span><span class="s2">);</span>
+        <span class="s1">cardLayout</span><span class="s2">.</span><span class="s1">show</span><span class="s2">(</span><span class="s1">mainPanel</span><span class="s2">, </span><span class="s4">&quot;LOGIN&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">JPanel createLoginPanel</span><span class="s2">() {</span>
+        <span class="s1">JPanel panel </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JPanel</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">197</span><span class="s2">, </span><span class="s5">224</span><span class="s2">, </span><span class="s5">211</span><span class="s2">)); </span><span class="s3">// pastel hijau</span>
+
+        <span class="s1">JLabel title </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Welcome to AgroScan&quot;</span><span class="s2">);</span>
+        <span class="s1">title</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">BOLD</span><span class="s2">, </span><span class="s5">32</span><span class="s2">));</span>
+        <span class="s1">title</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">34</span><span class="s2">, </span><span class="s5">85</span><span class="s2">, </span><span class="s5">34</span><span class="s2">));</span>
+        <span class="s1">title</span><span class="s2">.</span><span class="s1">setBounds</span><span class="s2">(</span><span class="s5">250</span><span class="s2">, </span><span class="s5">150</span><span class="s2">, </span><span class="s5">400</span><span class="s2">, </span><span class="s5">40</span><span class="s2">);</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">title</span><span class="s2">);</span>
+
+        <span class="s3">// Label dan input nama pengguna</span>
+        <span class="s1">JLabel lblNama </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Nama Pengguna:&quot;</span><span class="s2">);</span>
+        <span class="s1">lblNama</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">lblNama</span><span class="s2">.</span><span class="s1">setBounds</span><span class="s2">(</span><span class="s5">300</span><span class="s2">, </span><span class="s5">220</span><span class="s2">, </span><span class="s5">150</span><span class="s2">, </span><span class="s5">25</span><span class="s2">);</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblNama</span><span class="s2">);</span>
+
+        <span class="s1">JTextField tfNamaPengguna </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JTextField</span><span class="s2">();</span>
+        <span class="s1">tfNamaPengguna</span><span class="s2">.</span><span class="s1">setBounds</span><span class="s2">(</span><span class="s5">300</span><span class="s2">, </span><span class="s5">250</span><span class="s2">, </span><span class="s5">300</span><span class="s2">, </span><span class="s5">35</span><span class="s2">);</span>
+        <span class="s1">tfNamaPengguna</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">tfNamaPengguna</span><span class="s2">);</span>
+
+        <span class="s1">JButton btnLogin </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JButton</span><span class="s2">(</span><span class="s4">&quot;Login&quot;</span><span class="s2">);</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setBounds</span><span class="s2">(</span><span class="s5">350</span><span class="s2">, </span><span class="s5">320</span><span class="s2">, </span><span class="s5">200</span><span class="s2">, </span><span class="s5">50</span><span class="s2">);</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">146</span><span class="s2">, </span><span class="s5">168</span><span class="s2">, </span><span class="s5">209</span><span class="s2">));</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">WHITE</span><span class="s2">);</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">BOLD</span><span class="s2">, </span><span class="s5">18</span><span class="s2">));</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setBorder</span><span class="s2">(</span><span class="s1">BorderFactory</span><span class="s2">.</span><span class="s1">createEmptyBorder</span><span class="s2">());</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setFocusPainted</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">setCursor</span><span class="s2">(</span><span class="s1">Cursor</span><span class="s2">.</span><span class="s1">getPredefinedCursor</span><span class="s2">(</span><span class="s1">Cursor</span><span class="s2">.</span><span class="s1">HAND_CURSOR</span><span class="s2">));</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">btnLogin</span><span class="s2">);</span>
+
+        <span class="s1">btnLogin</span><span class="s2">.</span><span class="s1">addActionListener</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s1">String namaInput </span><span class="s2">= </span><span class="s1">tfNamaPengguna</span><span class="s2">.</span><span class="s1">getText</span><span class="s2">().</span><span class="s1">trim</span><span class="s2">();</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">namaInput</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+                <span class="s1">JOptionPane</span><span class="s2">.</span><span class="s1">showMessageDialog</span><span class="s2">(</span><span class="s0">this</span><span class="s2">, </span><span class="s4">&quot;Nama pengguna harus diisi!&quot;</span><span class="s2">, </span><span class="s4">&quot;Error&quot;</span><span class="s2">, </span><span class="s1">JOptionPane</span><span class="s2">.</span><span class="s1">ERROR_MESSAGE</span><span class="s2">);</span>
+                <span class="s0">return</span><span class="s2">;</span>
+            <span class="s2">}</span>
+            <span class="s1">userName </span><span class="s2">= </span><span class="s1">namaInput</span><span class="s2">; </span><span class="s3">// Simpan nama pengguna</span>
+            <span class="s1">cardLayout</span><span class="s2">.</span><span class="s1">show</span><span class="s2">(</span><span class="s1">mainPanel</span><span class="s2">, </span><span class="s4">&quot;HOME&quot;</span><span class="s2">);</span>
+            <span class="s3">// Update homepage dengan nama baru</span>
+            <span class="s1">updateHomePage</span><span class="s2">();</span>
+        <span class="s2">});</span>
+
+        <span class="s0">return </span><span class="s1">panel</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">JPanel createHomePanel</span><span class="s2">() {</span>
+        <span class="s1">JPanel panel </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JPanel</span><span class="s2">();</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">setLayout</span><span class="s2">(</span><span class="s0">new </span><span class="s1">BorderLayout</span><span class="s2">(</span><span class="s5">10</span><span class="s2">, </span><span class="s5">15</span><span class="s2">));</span>
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">240</span><span class="s2">, </span><span class="s5">230</span><span class="s2">, </span><span class="s5">250</span><span class="s2">)); </span><span class="s3">// pastel ungu</span>
+
+        <span class="s3">// Panel TOP: ucapan + nama pengguna (kotak) + input + pilihan + tombol scan + undo redo</span>
+        <span class="s1">JPanel topPanel </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JPanel</span><span class="s2">(</span><span class="s0">new </span><span class="s1">FlowLayout</span><span class="s2">(</span><span class="s1">FlowLayout</span><span class="s2">.</span><span class="s1">LEFT</span><span class="s2">, </span><span class="s5">20</span><span class="s2">, </span><span class="s5">20</span><span class="s2">));</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s1">panel</span><span class="s2">.</span><span class="s1">getBackground</span><span class="s2">());</span>
+
+        <span class="s1">lblUcapan </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Good morning, &quot; </span><span class="s2">+ </span><span class="s1">userName </span><span class="s2">+ </span><span class="s4">&quot;!&quot;</span><span class="s2">);</span>
+        <span class="s1">lblUcapan</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">BOLD</span><span class="s2">, </span><span class="s5">24</span><span class="s2">));</span>
+        <span class="s1">lblUcapan</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">85</span><span class="s2">, </span><span class="s5">60</span><span class="s2">, </span><span class="s5">100</span><span class="s2">));</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblUcapan</span><span class="s2">);</span>
+
+        <span class="s3">// Label nama pengguna dalam &quot;kotak&quot; (border dan background pastel)</span>
+        <span class="s1">lblNamaPengguna </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Nama Pengguna: &quot; </span><span class="s2">+ </span><span class="s1">userName</span><span class="s2">);</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">95</span><span class="s2">, </span><span class="s5">70</span><span class="s2">, </span><span class="s5">110</span><span class="s2">));</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setBorder</span><span class="s2">(</span><span class="s1">BorderFactory</span><span class="s2">.</span><span class="s1">createCompoundBorder</span><span class="s2">(</span>
+                <span class="s1">BorderFactory</span><span class="s2">.</span><span class="s1">createLineBorder</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">180</span><span class="s2">, </span><span class="s5">160</span><span class="s2">, </span><span class="s5">200</span><span class="s2">), </span><span class="s5">2</span><span class="s2">),</span>
+                <span class="s1">BorderFactory</span><span class="s2">.</span><span class="s1">createEmptyBorder</span><span class="s2">(</span><span class="s5">5</span><span class="s2">, </span><span class="s5">10</span><span class="s2">, </span><span class="s5">5</span><span class="s2">, </span><span class="s5">10</span><span class="s2">)</span>
+        <span class="s2">));</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">220</span><span class="s2">, </span><span class="s5">210</span><span class="s2">, </span><span class="s5">240</span><span class="s2">)); </span><span class="s3">// pastel ungu muda</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setOpaque</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblNamaPengguna</span><span class="s2">);</span>
+
+        <span class="s1">inputNama </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JTextField</span><span class="s2">(</span><span class="s5">15</span><span class="s2">);</span>
+        <span class="s1">inputNama</span><span class="s2">.</span><span class="s1">setToolTipText</span><span class="s2">(</span><span class="s4">&quot;Masukkan nama tumbuhan&quot;</span><span class="s2">);</span>
+        <span class="s1">inputNama</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">inputNama</span><span class="s2">);</span>
+
+        <span class="s1">comboTanaman </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JComboBox</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Tanaman t </span><span class="s2">: </span><span class="s1">tanamanData</span><span class="s2">.</span><span class="s1">getDaftarTanaman</span><span class="s2">()) {</span>
+            <span class="s1">comboTanaman</span><span class="s2">.</span><span class="s1">addItem</span><span class="s2">(</span><span class="s1">t</span><span class="s2">.</span><span class="s1">getNama</span><span class="s2">());</span>
+        <span class="s2">}</span>
+        <span class="s1">comboTanaman</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">comboTanaman</span><span class="s2">);</span>
+
+        <span class="s1">JButton btnScan </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JButton</span><span class="s2">(</span><span class="s4">&quot;Scan&quot;</span><span class="s2">);</span>
+        <span class="s1">btnScan</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">BOLD</span><span class="s2">, </span><span class="s5">16</span><span class="s2">));</span>
+        <span class="s1">btnScan</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">170</span><span class="s2">, </span><span class="s5">150</span><span class="s2">, </span><span class="s5">195</span><span class="s2">));</span>
+        <span class="s1">btnScan</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">WHITE</span><span class="s2">);</span>
+        <span class="s1">btnScan</span><span class="s2">.</span><span class="s1">setFocusPainted</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">btnScan</span><span class="s2">);</span>
+
+        <span class="s3">// Tombol Undo &amp; Redo</span>
+        <span class="s1">btnUndo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JButton</span><span class="s2">(</span><span class="s4">&quot;Undo&quot;</span><span class="s2">);</span>
+        <span class="s1">btnRedo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JButton</span><span class="s2">(</span><span class="s4">&quot;Redo&quot;</span><span class="s2">);</span>
+        <span class="s1">btnUndo</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">14</span><span class="s2">));</span>
+        <span class="s1">btnRedo</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">14</span><span class="s2">));</span>
+        <span class="s1">btnUndo</span><span class="s2">.</span><span class="s1">setEnabled</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">btnRedo</span><span class="s2">.</span><span class="s1">setEnabled</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">btnUndo</span><span class="s2">);</span>
+        <span class="s1">topPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">btnRedo</span><span class="s2">);</span>
+
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">topPanel</span><span class="s2">, </span><span class="s1">BorderLayout</span><span class="s2">.</span><span class="s1">NORTH</span><span class="s2">);</span>
+
+        <span class="s3">// Panel CENTER: info hasil scan</span>
+        <span class="s1">JPanel infoPanel </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JPanel</span><span class="s2">();</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">setLayout</span><span class="s2">(</span><span class="s0">new </span><span class="s1">BoxLayout</span><span class="s2">(</span><span class="s1">infoPanel</span><span class="s2">, </span><span class="s1">BoxLayout</span><span class="s2">.</span><span class="s1">Y_AXIS</span><span class="s2">));</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">setBorder</span><span class="s2">(</span><span class="s1">BorderFactory</span><span class="s2">.</span><span class="s1">createEmptyBorder</span><span class="s2">(</span><span class="s5">30</span><span class="s2">, </span><span class="s5">30</span><span class="s2">, </span><span class="s5">30</span><span class="s2">, </span><span class="s5">30</span><span class="s2">));</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">setBackground</span><span class="s2">(</span><span class="s1">panel</span><span class="s2">.</span><span class="s1">getBackground</span><span class="s2">());</span>
+
+        <span class="s1">lblSoilHealth </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Soil Health: -&quot;</span><span class="s2">);</span>
+        <span class="s1">styleInfoLabel</span><span class="s2">(</span><span class="s1">lblSoilHealth</span><span class="s2">);</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblSoilHealth</span><span class="s2">);</span>
+
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">Box</span><span class="s2">.</span><span class="s1">createVerticalStrut</span><span class="s2">(</span><span class="s5">20</span><span class="s2">));</span>
+
+        <span class="s1">lblRekomendasi </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;Rekomendasi Pupuk: -&quot;</span><span class="s2">);</span>
+        <span class="s1">styleInfoLabel</span><span class="s2">(</span><span class="s1">lblRekomendasi</span><span class="s2">);</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblRekomendasi</span><span class="s2">);</span>
+
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">Box</span><span class="s2">.</span><span class="s1">createVerticalStrut</span><span class="s2">(</span><span class="s5">20</span><span class="s2">));</span>
+
+        <span class="s1">lblSaran </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JLabel</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;&lt;body style='width: 600px'&gt;Saran Perawatan: -&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="s2">);</span>
+        <span class="s1">styleInfoLabel</span><span class="s2">(</span><span class="s1">lblSaran</span><span class="s2">);</span>
+        <span class="s1">infoPanel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">lblSaran</span><span class="s2">);</span>
+
+        <span class="s1">panel</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">infoPanel</span><span class="s2">, </span><span class="s1">BorderLayout</span><span class="s2">.</span><span class="s1">CENTER</span><span class="s2">);</span>
+
+        <span class="s3">// Event tombol Scan</span>
+        <span class="s1">btnScan</span><span class="s2">.</span><span class="s1">addActionListener</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s1">String namaInput </span><span class="s2">= </span><span class="s1">inputNama</span><span class="s2">.</span><span class="s1">getText</span><span class="s2">().</span><span class="s1">trim</span><span class="s2">();</span>
+            <span class="s1">String namaCombo </span><span class="s2">= (</span><span class="s1">String</span><span class="s2">) </span><span class="s1">comboTanaman</span><span class="s2">.</span><span class="s1">getSelectedItem</span><span class="s2">();</span>
+
+            <span class="s1">String cariNama </span><span class="s2">= !</span><span class="s1">namaInput</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">() ? </span><span class="s1">namaInput </span><span class="s2">: </span><span class="s1">namaCombo</span><span class="s2">;</span>
+
+            <span class="s1">Tanaman t </span><span class="s2">= </span><span class="s1">tanamanData</span><span class="s2">.</span><span class="s1">cariTanaman</span><span class="s2">(</span><span class="s1">cariNama</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">t </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s3">// Simulasi soil health</span>
+                <span class="s0">double </span><span class="s1">moisture </span><span class="s2">= </span><span class="s5">30 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">40</span><span class="s2">;</span>
+                <span class="s0">double </span><span class="s1">ph </span><span class="s2">= </span><span class="s5">5 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">3</span><span class="s2">;</span>
+                <span class="s0">double </span><span class="s1">nutrient </span><span class="s2">= </span><span class="s5">50 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">50</span><span class="s2">;</span>
+
+                <span class="s1">lblSoilHealth</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">String</span><span class="s2">.</span><span class="s1">format</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;Soil Health - Moisture: %.1f%%, pH: %.1f, Nutrient Score: %.1f%%&lt;/html&gt;&quot;</span><span class="s2">, </span><span class="s1">moisture</span><span class="s2">, </span><span class="s1">ph</span><span class="s2">, </span><span class="s1">nutrient</span><span class="s2">));</span>
+                <span class="s1">lblRekomendasi</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Rekomendasi Pupuk: &quot; </span><span class="s2">+ </span><span class="s1">t</span><span class="s2">.</span><span class="s1">getPupukCocok</span><span class="s2">());</span>
+                <span class="s1">lblSaran</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;&lt;body style='width: 600px'&gt;Saran Perawatan: &quot; </span><span class="s2">+ </span><span class="s1">t</span><span class="s2">.</span><span class="s1">getSaranPerawatan</span><span class="s2">() + </span><span class="s4">&quot;&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="s2">);</span>
+
+                <span class="s1">undoStack</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s1">t</span><span class="s2">);</span>
+                <span class="s1">redoStack</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+                <span class="s1">updateUndoRedoButtons</span><span class="s2">();</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">JOptionPane</span><span class="s2">.</span><span class="s1">showMessageDialog</span><span class="s2">(</span><span class="s0">this</span><span class="s2">, </span><span class="s4">&quot;Tanaman tidak ditemukan. Coba ulangi pilih/tulisan.&quot;</span><span class="s2">, </span><span class="s4">&quot;Info&quot;</span><span class="s2">, </span><span class="s1">JOptionPane</span><span class="s2">.</span><span class="s1">INFORMATION_MESSAGE</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s3">// Event Undo</span>
+        <span class="s1">btnUndo</span><span class="s2">.</span><span class="s1">addActionListener</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">undoStack</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+                <span class="s1">Tanaman last </span><span class="s2">= </span><span class="s1">undoStack</span><span class="s2">.</span><span class="s1">pop</span><span class="s2">();</span>
+                <span class="s1">redoStack</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s1">last</span><span class="s2">);</span>
+                <span class="s1">clearInfoLabels</span><span class="s2">();</span>
+
+                <span class="s1">Tanaman peek </span><span class="s2">= </span><span class="s1">undoStack</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">() ? </span><span class="s0">null </span><span class="s2">: </span><span class="s1">undoStack</span><span class="s2">.</span><span class="s1">peek</span><span class="s2">();</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">peek </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                    <span class="s1">tampilkanInfoTanaman</span><span class="s2">(</span><span class="s1">peek</span><span class="s2">);</span>
+                <span class="s2">}</span>
+                <span class="s1">updateUndoRedoButtons</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s3">// Event Redo</span>
+        <span class="s1">btnRedo</span><span class="s2">.</span><span class="s1">addActionListener</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">redoStack</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+                <span class="s1">Tanaman redoTanaman </span><span class="s2">= </span><span class="s1">redoStack</span><span class="s2">.</span><span class="s1">pop</span><span class="s2">();</span>
+                <span class="s1">undoStack</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s1">redoTanaman</span><span class="s2">);</span>
+                <span class="s1">tampilkanInfoTanaman</span><span class="s2">(</span><span class="s1">redoTanaman</span><span class="s2">);</span>
+                <span class="s1">updateUndoRedoButtons</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s0">return </span><span class="s1">panel</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">updateHomePage</span><span class="s2">() {</span>
+        <span class="s3">// Update label ucapan dan nama pengguna dengan nama baru</span>
+        <span class="s1">lblUcapan</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Good morning, &quot; </span><span class="s2">+ </span><span class="s1">userName </span><span class="s2">+ </span><span class="s4">&quot;!&quot;</span><span class="s2">);</span>
+        <span class="s1">lblNamaPengguna</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Nama Pengguna: &quot; </span><span class="s2">+ </span><span class="s1">userName</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">tampilkanInfoTanaman</span><span class="s2">(</span><span class="s1">Tanaman t</span><span class="s2">) {</span>
+        <span class="s0">double </span><span class="s1">moisture </span><span class="s2">= </span><span class="s5">30 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">40</span><span class="s2">;</span>
+        <span class="s0">double </span><span class="s1">ph </span><span class="s2">= </span><span class="s5">5 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">3</span><span class="s2">;</span>
+        <span class="s0">double </span><span class="s1">nutrient </span><span class="s2">= </span><span class="s5">50 </span><span class="s2">+ </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s5">50</span><span class="s2">;</span>
+
+        <span class="s1">lblSoilHealth</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">String</span><span class="s2">.</span><span class="s1">format</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;Soil Health - Moisture: %.1f%%, pH: %.1f, Nutrient Score: %.1f%%&lt;/html&gt;&quot;</span><span class="s2">, </span><span class="s1">moisture</span><span class="s2">, </span><span class="s1">ph</span><span class="s2">, </span><span class="s1">nutrient</span><span class="s2">));</span>
+        <span class="s1">lblRekomendasi</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Rekomendasi Pupuk: &quot; </span><span class="s2">+ </span><span class="s1">t</span><span class="s2">.</span><span class="s1">getPupukCocok</span><span class="s2">());</span>
+        <span class="s1">lblSaran</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;&lt;body style='width: 600px'&gt;Saran Perawatan: &quot; </span><span class="s2">+ </span><span class="s1">t</span><span class="s2">.</span><span class="s1">getSaranPerawatan</span><span class="s2">() + </span><span class="s4">&quot;&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">clearInfoLabels</span><span class="s2">() {</span>
+        <span class="s1">lblSoilHealth</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Soil Health: -&quot;</span><span class="s2">);</span>
+        <span class="s1">lblRekomendasi</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Rekomendasi Pupuk: -&quot;</span><span class="s2">);</span>
+        <span class="s1">lblSaran</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;&lt;html&gt;&lt;body style='width: 600px'&gt;Saran Perawatan: -&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">updateUndoRedoButtons</span><span class="s2">() {</span>
+        <span class="s1">btnUndo</span><span class="s2">.</span><span class="s1">setEnabled</span><span class="s2">(!</span><span class="s1">undoStack</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">());</span>
+        <span class="s1">btnRedo</span><span class="s2">.</span><span class="s1">setEnabled</span><span class="s2">(!</span><span class="s1">redoStack</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">styleInfoLabel</span><span class="s2">(</span><span class="s1">JLabel label</span><span class="s2">) {</span>
+        <span class="s1">label</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Font</span><span class="s2">(</span><span class="s4">&quot;Segoe UI&quot;</span><span class="s2">, </span><span class="s1">Font</span><span class="s2">.</span><span class="s1">PLAIN</span><span class="s2">, </span><span class="s5">18</span><span class="s2">));</span>
+        <span class="s1">label</span><span class="s2">.</span><span class="s1">setForeground</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Color</span><span class="s2">(</span><span class="s5">95</span><span class="s2">, </span><span class="s5">70</span><span class="s2">, </span><span class="s5">110</span><span class="s2">));</span>
+        <span class="s1">label</span><span class="s2">.</span><span class="s1">setAlignmentX</span><span class="s2">(</span><span class="s1">Component</span><span class="s2">.</span><span class="s1">LEFT_ALIGNMENT</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">SwingUtilities</span><span class="s2">.</span><span class="s1">invokeLater</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s0">new </span><span class="s1">AgroScanApp</span><span class="s2">().</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

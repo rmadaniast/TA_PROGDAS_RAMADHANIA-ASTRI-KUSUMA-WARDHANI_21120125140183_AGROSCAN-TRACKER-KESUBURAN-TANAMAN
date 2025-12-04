@@ -1,0 +1,89 @@
+<html>
+<head>
+<title>Tanaman.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Tanaman.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Stack</span><span class="s2">;</span>
+
+<span class="s3">// Modul 5-6: OOP dengan Encapsulation, Inheritance, Polymorphism</span>
+<span class="s0">public abstract class </span><span class="s1">Tanaman </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">String nama</span><span class="s2">;  </span><span class="s3">// Encapsulation</span>
+    <span class="s0">private </span><span class="s1">String jenis</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">usia</span><span class="s2">;  </span><span class="s3">// Bulan</span>
+    <span class="s0">private double </span><span class="s1">tinggi</span><span class="s2">;  </span><span class="s3">// cm</span>
+    <span class="s0">private </span><span class="s1">String pupukCocok</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String saranPerawatan</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Stack</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">historyPertumbuhan </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Stack</span><span class="s2">&lt;&gt;();  </span><span class="s3">// Modul 7: Stack untuk history</span>
+
+    <span class="s0">public </span><span class="s1">Tanaman</span><span class="s2">(</span><span class="s1">String nama</span><span class="s2">, </span><span class="s1">String jenis</span><span class="s2">, </span><span class="s0">int </span><span class="s1">usia</span><span class="s2">, </span><span class="s0">double </span><span class="s1">tinggi</span><span class="s2">, </span><span class="s1">String pupukCocok</span><span class="s2">, </span><span class="s1">String saranPerawatan</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">nama </span><span class="s2">= </span><span class="s1">nama</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">jenis </span><span class="s2">= </span><span class="s1">jenis</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">usia </span><span class="s2">= </span><span class="s1">usia</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">tinggi </span><span class="s2">= </span><span class="s1">tinggi</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">pupukCocok </span><span class="s2">= </span><span class="s1">pupukCocok</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">saranPerawatan </span><span class="s2">= </span><span class="s1">saranPerawatan</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Setter/Getter (Modul 6)</span>
+    <span class="s0">public void </span><span class="s1">setTinggi</span><span class="s2">(</span><span class="s0">double </span><span class="s1">tinggi</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">tinggi </span><span class="s2">= </span><span class="s1">tinggi</span><span class="s2">;</span>
+        <span class="s1">historyPertumbuhan</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s4">&quot;Tinggi diperbarui: &quot; </span><span class="s2">+ </span><span class="s1">tinggi </span><span class="s2">+ </span><span class="s4">&quot; cm&quot;</span><span class="s2">);  </span><span class="s3">// Push ke stack</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getNama</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">nama</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getJenis</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">jenis</span><span class="s2">; }</span>
+    <span class="s0">public int </span><span class="s1">getUsia</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">usia</span><span class="s2">; }</span>
+    <span class="s0">public double </span><span class="s1">getTinggi</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">tinggi</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getPupukCocok</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">pupukCocok</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getSaranPerawatan</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">saranPerawatan</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">Stack</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">getHistory</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">historyPertumbuhan</span><span class="s2">; }</span>
+
+    <span class="s3">// Polymorphism: Method abstrak</span>
+    <span class="s0">public abstract </span><span class="s1">String tampilkanInfo</span><span class="s2">();</span>
+
+    <span class="s3">// Method untuk rekomendasi penyiraman (sesuai jenis/suhu simulasi)</span>
+    <span class="s0">public </span><span class="s1">String rekomendasiPenyiraman</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">jenis</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;Sukulen&quot;</span><span class="s2">)) </span><span class="s0">return </span><span class="s4">&quot;Siram 1-2 kali seminggu, hindari kelembaban tinggi.&quot;</span><span class="s2">;</span>
+        <span class="s0">else if </span><span class="s2">(</span><span class="s1">jenis</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;Daun&quot;</span><span class="s2">)) </span><span class="s0">return </span><span class="s4">&quot;Siram setiap 2 hari, jaga kelembaban.&quot;</span><span class="s2">;</span>
+        <span class="s0">else return </span><span class="s4">&quot;Siram harian pagi/sore, sesuai suhu (panas: lebih sering).&quot;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s3">// Inheritance (Modul 5)</span>
+<span class="s0">class </span><span class="s1">TanamanBuah </span><span class="s0">extends </span><span class="s1">Tanaman </span><span class="s2">{</span>
+    <span class="s0">public </span><span class="s1">TanamanBuah</span><span class="s2">(</span><span class="s1">String nama</span><span class="s2">, </span><span class="s1">String jenis</span><span class="s2">, </span><span class="s0">int </span><span class="s1">usia</span><span class="s2">, </span><span class="s0">double </span><span class="s1">tinggi</span><span class="s2">, </span><span class="s1">String pupukCocok</span><span class="s2">, </span><span class="s1">String saranPerawatan</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">nama</span><span class="s2">, </span><span class="s1">jenis</span><span class="s2">, </span><span class="s1">usia</span><span class="s2">, </span><span class="s1">tinggi</span><span class="s2">, </span><span class="s1">pupukCocok</span><span class="s2">, </span><span class="s1">saranPerawatan</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// Polymorphism override</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">String tampilkanInfo</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s4">&quot;Tanaman Buah: &quot; </span><span class="s2">+ </span><span class="s1">getNama</span><span class="s2">() + </span><span class="s4">&quot; - Tinggi: &quot; </span><span class="s2">+ </span><span class="s1">getTinggi</span><span class="s2">() + </span><span class="s4">&quot; cm, Pupuk: &quot; </span><span class="s2">+ </span><span class="s1">getPupukCocok</span><span class="s2">() + </span><span class="s4">&quot;, Saran: &quot; </span><span class="s2">+ </span><span class="s1">getSaranPerawatan</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">class </span><span class="s1">TanamanDaun </span><span class="s0">extends </span><span class="s1">Tanaman </span><span class="s2">{</span>
+    <span class="s0">public </span><span class="s1">TanamanDaun</span><span class="s2">(</span><span class="s1">String nama</span><span class="s2">, </span><span class="s1">String jenis</span><span class="s2">, </span><span class="s0">int </span><span class="s1">usia</span><span class="s2">, </span><span class="s0">double </span><span class="s1">tinggi</span><span class="s2">, </span><span class="s1">String pupukCocok</span><span class="s2">, </span><span class="s1">String saranPerawatan</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">nama</span><span class="s2">, </span><span class="s1">jenis</span><span class="s2">, </span><span class="s1">usia</span><span class="s2">, </span><span class="s1">tinggi</span><span class="s2">, </span><span class="s1">pupukCocok</span><span class="s2">, </span><span class="s1">saranPerawatan</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">String tampilkanInfo</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s4">&quot;Tanaman Daun: &quot; </span><span class="s2">+ </span><span class="s1">getNama</span><span class="s2">() + </span><span class="s4">&quot; - Tinggi: &quot; </span><span class="s2">+ </span><span class="s1">getTinggi</span><span class="s2">() + </span><span class="s4">&quot; cm, Pupuk: &quot; </span><span class="s2">+ </span><span class="s1">getPupukCocok</span><span class="s2">() + </span><span class="s4">&quot;, Saran: &quot; </span><span class="s2">+ </span><span class="s1">getSaranPerawatan</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
